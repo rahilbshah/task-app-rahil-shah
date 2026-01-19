@@ -42,24 +42,24 @@ services:
       - task_network
 
   # Vue.js Frontend
-  # frontend:
-  #   build:
-  #     context: ./frontend
-  #     dockerfile: Dockerfile
-  #   container_name: task_management_frontend
-  #   ports:
-  #     - "${FRONTEND_PORT}:${FRONTEND_PORT}"
-  #   volumes:
-  #     - ./frontend/src:/app/src
-  #     - ./frontend/public:/app/public
-  #     - ./frontend/package.json:/app/package.json
-  #     - ./frontend/.env:/app/.env
-  #   environment:
-  #     - VITE_API_URL=${VITE_API_URL}
-  #   depends_on:
-  #     - backend
-  #   networks:
-  #     - task_network
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: task_management_frontend
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/package.json:/app/package.json
+      - ./frontend/.env:/app/.env
+    environment:
+      - VITE_API_URL=${VITE_API_URL}
+    depends_on:
+      - backend
+    networks:
+      - task_network
 
 volumes:
   postgres_data:
