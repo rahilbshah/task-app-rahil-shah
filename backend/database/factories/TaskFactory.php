@@ -37,7 +37,7 @@ class TaskFactory extends Factory
             'title' => fake()->randomElement($taskTitles),
             'description' => fake()->optional(0.7)->sentence(rand(10, 20)),
             'status' => fake()->randomElement($statuses),
-            'due_date' => fake()->optional(0.8)->dateTimeBetween('-7 days', '+30 days')->format('Y-m-d'),
+            'due_date' => rand(0, 10) < 8 ? fake()->dateTimeBetween('-7 days', '+30 days')->format('Y-m-d') : null,
         ];
     }
 }
